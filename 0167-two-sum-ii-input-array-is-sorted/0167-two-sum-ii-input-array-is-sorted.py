@@ -1,20 +1,11 @@
 class Solution:
-    def twoSum(self, numbers: List[int], target: int) -> List[int]:
-
-        l = 0
-        r = len(numbers) - 1
-
-        while l < r:
-
-            total = numbers[l] + numbers[r]
-
-            if total == target:
-                return [l + 1, r + 1]
-
-            elif total < target:
-                l += 1
-
+    def twoSum(self, numbers: list[int], target: int) -> list[int]:
+        seen={}
+        for i in range(len(numbers)):
+            diff=target-numbers[i]
+            if diff in seen:
+                return [seen[diff]+1,i+1]
             else:
-                r -= 1
-
+                seen[numbers[i]]=i
         return []
+        
